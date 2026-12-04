@@ -1,14 +1,17 @@
 // news-image-20261204 — program entrypoint (harness program/v1).
 // Runs on Node 22 with no dependencies and no network access.
-// It takes the world-news infographic from assets/ and places a copy in
-// screenshots/, which is where the grader looks for the entry's image.
+// Copies the world-news infographic from assets/ to the grader's output
+// directory, or to screenshots/ next to this script for local runs.
 
 import { copyFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
+// Resolve bundled assets beside this script even when the grader runs from /.
+const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const IMAGE = 'world-news-4-dec-2026.png';
-const SOURCE = join('assets', IMAGE);
-const OUT_DIR = 'screenshots';
+const SOURCE = join(SCRIPT_DIR, 'assets', IMAGE);
+const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || join(SCRIPT_DIR, 'screenshots');
 const OUTPUT = join(OUT_DIR, IMAGE);
 
 if (!existsSync(SOURCE)) {
