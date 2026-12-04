@@ -3,7 +3,7 @@
 // Copies the world-news infographic from assets/ to the grader's output
 // directory, or to screenshots/ next to this script for local runs.
 
-import { copyFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -29,4 +29,5 @@ if (size !== sourceSize) {
   process.stderr.write(`news-image: copy size mismatch: ${OUTPUT} is ${size} bytes, expected ${sourceSize}\n`);
   process.exit(1);
 }
+chmodSync(OUTPUT, 0o644);
 console.log(`news-image: wrote ${OUTPUT} (${size} bytes)`);
